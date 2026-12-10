@@ -103,7 +103,7 @@ def main() -> int:
         check("할 일 카드 3장", page.locator("#fix-cards .fixcard").count() == 3, str(page.locator("#fix-cards .fixcard").count()))
         check("48시간 지적 문장", "발견 뒤 48시간을 넘겨 포장·동결한 행" in page.inner_text("#findings"), page.inner_text("#findings")[:60])
         check("동결 지적 문장", "동결하면 안 되는 매체를 동결한 행" in page.inner_text("#findings"))
-        check("곰팡이 지적 문장", "동결·포장 전에 곰팡이가 발생한 행" in page.inner_text("#findings"))
+        check("곰팡이 지적 문장", "동결 전에 곰팡이가 발생한 행" in page.inner_text("#findings"))
 
         if shots:
             page.screenshot(path=str(shots / "salvage-01-bad-1920.png"), full_page=True)
