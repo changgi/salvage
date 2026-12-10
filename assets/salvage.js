@@ -301,7 +301,7 @@ export function analyze(text) {
     if (!c.hasReport) { flag("report", r.i); add("report_missing", "high", r.i, name); }
     else if (c.reportVeryLate) { flag("report", r.i); add("report_late", "high", r.i, { sample: r.titleRaw, hours: c.reportH }); }
     else if (c.reportLate) { flag("report", r.i); add("report_late", "med", r.i, { sample: r.titleRaw, hours: c.reportH }); }
-    if (c.reported !== null && c.found !== null && c.reported < c.found) { flag("report", r.i); add("report_before_found", "high", r.i, { sample: r.titleRaw }); }
+    if (c.reported !== null && c.found !== null && c.reported < c.found) { flag("report", r.i); add("report_before_found", "high", r.i, { sample: r.titleRaw || r.noRaw }); }
 
     /* 3 — 재질 */
     if (!c.hasMaterialText) { flag("material", r.i); add("material_missing", "high", r.i, name); }
@@ -310,19 +310,19 @@ export function analyze(text) {
 
     /* 4 — 48시간 */
     if (c.holdMissing) { flag("window", r.i); add("hold_missing", "high", r.i, name); }
-    else if (c.holdVeryOver) { flag("window", r.i); add("hold_over", "high", r.i, { sample: r.titleRaw, hours: c.holdH }); }
-    else if (c.holdOver) { flag("window", r.i); add("hold_over", "med", r.i, { sample: r.titleRaw, hours: c.holdH }); }
+    else if (c.holdVeryOver) { flag("window", r.i); add("hold_over", "high", r.i, { sample: r.titleRaw || r.noRaw, hours: c.holdH }); }
+    else if (c.holdOver) { flag("window", r.i); add("hold_over", "med", r.i, { sample: r.titleRaw || r.noRaw, hours: c.holdH }); }
 
     /* 5 — 동결·건조 */
-    if (c.freezeMissing) { flag("freeze", r.i); add("freeze_missing", "med", r.i, { sample: r.titleRaw, material: r.materialRaw }); }
-    if (c.freezeWrong) { flag("freeze", r.i); add("freeze_wrong", "high", r.i, { sample: r.titleRaw, material: r.materialRaw }); }
-    if (c.dryMissing) { flag("freeze", r.i); add("dry_missing", "med", r.i, { sample: r.titleRaw }); }
+    if (c.freezeMissing) { flag("freeze", r.i); add("freeze_missing", "med", r.i, { sample: r.titleRaw || r.noRaw, material: r.materialRaw }); }
+    if (c.freezeWrong) { flag("freeze", r.i); add("freeze_wrong", "high", r.i, { sample: r.titleRaw || r.noRaw, material: r.materialRaw }); }
+    if (c.dryMissing) { flag("freeze", r.i); add("dry_missing", "med", r.i, { sample: r.titleRaw || r.noRaw }); }
     if (!c.hasMethod) { flag("freeze", r.i); add("method_missing", "med", r.i, name); }
 
     /* 6 — 곰팡이 */
-    if (c.moldPresent && c.moldNoHold) { flag("mold", r.i); add("mold_no_hold", "high", r.i, { sample: r.titleRaw }); }
+    if (c.moldPresent && c.moldNoHold) { flag("mold", r.i); add("mold_no_hold", "high", r.i, { sample: r.titleRaw || r.noRaw }); }
     else if (c.moldLate) { flag("mold", r.i); add("mold_late", "high", r.i, { sample: r.titleRaw, hours: c.moldH }); }
-    if (c.moldNoSafety) { flag("mold", r.i); add("mold_no_safety", "med", r.i, { sample: r.titleRaw }); }
+    if (c.moldNoSafety) { flag("mold", r.i); add("mold_no_safety", "med", r.i, { sample: r.titleRaw || r.noRaw }); }
 
     /* 7 — 기록·안전 */
     if (!c.hasPhoto) { flag("evidence", r.i); add("photo_missing", "med", r.i, name); }
@@ -332,7 +332,7 @@ export function analyze(text) {
     if (!c.hasStaff) { flag("review", r.i); add("staff_missing", "med", r.i, name); }
     if (!c.hasReviewer) { flag("review", r.i); add("reviewer_missing", "med", r.i, name); }
     if (!c.hasReviewDate) { flag("review", r.i); add("review_date_missing", "low", r.i, name); }
-    else if (c.reviewBefore) { flag("review", r.i); add("review_before_found", "high", r.i, { sample: r.titleRaw }); }
+    else if (c.reviewBefore) { flag("review", r.i); add("review_before_found", "high", r.i, { sample: r.titleRaw || r.noRaw }); }
   }
 
   const axes = {};
